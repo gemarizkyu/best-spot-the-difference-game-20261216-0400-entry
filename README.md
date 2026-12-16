@@ -29,7 +29,9 @@ python3 -m http.server --directory game 8000
 Source is split one job per file under `game/src/`: `paint.js` (shared
 canvas helpers), one `scene-*.js` painter per room, `scenes.js` (room
 order), `effects.js` (rings, particles, confetti), `audio.js` (chimes) and
-`main.js` (game flow, timer, scoring, lens, keyboard).
+`main.js` (game flow, timer, scoring, lens, keyboard). Screenshots in
+`screenshots/` are real browser renders staged with `?shot=cover|lens|rooms|solved`;
+`?room=0..5` jumps straight into a room.
 
 ---
 
