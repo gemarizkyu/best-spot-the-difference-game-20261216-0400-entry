@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Take — The Twinlight Rooms</title>
+<meta name="description" content="A spot-the-difference game: six hand-painted rooms, each shown twice with seven quiet lies in the twin.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='11' cy='16' r='9' fill='%237be0a3'/%3E%3Ccircle cx='23' cy='16' r='9' fill='%23ffb020' fill-opacity='0.85'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo" aria-hidden="true"><span class="eye"></span><span class="eye twin"></span></div>
+      <div>
+        <h1>Double Take</h1>
+        <p id="room-line">The Twinlight Rooms</p>
+      </div>
+    </div>
+    <div id="hud" role="status" aria-live="polite">
+      <div class="hud-box" id="remain-box">
+        <span id="remain-num">7</span>
+        <span id="remain-label">differences remain</span>
+        <span id="pips" aria-hidden="true"></span>
+      </div>
+      <div class="hud-box small"><span class="hud-cap">score</span><span id="score">0</span></div>
+      <div class="hud-box small"><span class="hud-cap">streak</span><span id="streak">×1</span></div>
+      <div class="hud-box small"><span class="hud-cap">time</span><span id="clock">2:30</span></div>
+    </div>
+    <nav id="tools">
+      <button id="btn-hint" type="button" title="Hint (H)">Hint · 3</button>
+      <button id="btn-lens" type="button" title="Magnifier lens (L)" aria-pressed="false">Lens</button>
+      <button id="btn-pause" type="button" title="Pause (P)">Pause</button>
+      <button id="btn-mute" type="button" title="Sound (M)" aria-pressed="false">Sound</button>
+      <button id="btn-rooms" type="button" title="Choose a room">Rooms</button>
+    </nav>
+  </header>
+  <div id="timer-track" aria-hidden="true"><div id="timer-fill"></div></div>
+  <section id="panels">
+    <figure class="panel" id="panel-left">
+      <canvas id="canvas-left" width="560" height="420"></canvas>
+      <canvas class="overlay" id="overlay-left" width="560" height="420"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel" id="panel-right">
+      <canvas id="canvas-right" width="560" height="420"></canvas>
+      <canvas class="overlay" id="overlay-right" width="560" height="420"></canvas>
+      <figcaption>Twin</figcaption>
+    </figure>
+  </section>
+  <footer id="footbar">
+    <p id="message">Click a spot that differs between the two pictures. Arrow keys + Enter work too.</p>
+    <p id="keys">H hint · L lens · P pause · M sound · Tab switch panel</p>
+  </footer>
+  <div id="veil" hidden>
+    <div id="veil-card"></div>
+  </div>
+  <canvas id="confetti" width="1280" height="720" aria-hidden="true"></canvas>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
